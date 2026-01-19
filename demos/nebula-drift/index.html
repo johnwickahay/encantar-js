@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Nebula Drift - three.js demo</title>
+        <link rel="stylesheet" href="style.css">
+        <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
+        <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.173.0/build/three.module.js"
+            }
+        }
+        </script>
+        <script type="module" src="demo.js"></script>
+    </head>
+    <body>
+        <canvas id="scene" aria-label="Nebula Drift game canvas"></canvas>
+
+        <div id="hud" aria-live="polite">
+            <div class="stat">
+                <span class="label">Score</span>
+                <span id="score">0</span>
+            </div>
+            <div class="stat">
+                <span class="label">Energy</span>
+                <div class="meter">
+                    <div id="energy-bar"></div>
+                </div>
+            </div>
+            <div class="stat">
+                <span class="label">Streak</span>
+                <span id="streak">x1</span>
+            </div>
+        </div>
+
+        <div id="start-screen" role="dialog" aria-modal="true">
+            <div class="card">
+                <p class="eyebrow">Three.js generated assets</p>
+                <h1>Nebula Drift</h1>
+                <p>Glide the skimmer through drifting gates, collect radiant shards, and keep your energy topped up.</p>
+                <ul>
+                    <li>Move: <strong>A/D</strong>, <strong>←/→</strong>, or drag</li>
+                    <li>Boost: <strong>Space</strong> (uses energy)</li>
+                </ul>
+                <button id="start-btn">Start Drift</button>
+            </div>
+        </div>
+
+        <div id="game-over" role="dialog" aria-modal="true" hidden>
+            <div class="card">
+                <p class="eyebrow">Run complete</p>
+                <h2>Energy depleted</h2>
+                <p id="final-score">Score 0</p>
+                <button id="restart-btn">Drift Again</button>
+            </div>
+        </div>
+    </body>
+</html>
